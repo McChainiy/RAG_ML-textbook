@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local environments
+.venv/
+venv/
+.env
+
+# Raw source snapshots are reproducible and can be large.
+data/raw/mitre/**/*.json
+!data/raw/mitre/manifests/*.example.json
+!data/raw/mitre/manifests/*.manifest.json
+data/raw/ml-textbook/d2l-en/
+
+# Vector indexes and local runtime state
+.chroma/
+qdrant_storage/
+*.sqlite3

@@ -1,0 +1,15 @@
+[project]
+name = "rag-knowledge-bot"
+version = "0.1.0"
+description = "English-language RAG chatbot over an open machine learning textbook."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "langchain-openai>=1.3.5",
+    "pdfplumber==0.11.10",
+    "python-dotenv>=1.2.2",
+    "qdrant-client>=1.18.0",
+]
+
+[tool.uv]
+package = false
