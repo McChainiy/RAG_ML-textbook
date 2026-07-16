@@ -1,18 +1,5 @@
-"""Model and embedding provider adapters."""
+"""LLM provider adapters."""
 
-from rag_bot.llm.contracts import GroundedAnswer, GroundedLLMClient
-from rag_bot.llm.openai_http import (
-    DEFAULT_CHAT_MODEL,
-    DEFAULT_EMBEDDING_MODEL,
-    OpenAIEmbeddingClient,
-    OpenAIGroundedLLMClient,
-)
+from rag_bot.llm.openai_client import OpenAIClient
 
-__all__ = [
-    "DEFAULT_CHAT_MODEL",
-    "DEFAULT_EMBEDDING_MODEL",
-    "GroundedAnswer",
-    "GroundedLLMClient",
-    "OpenAIEmbeddingClient",
-    "OpenAIGroundedLLMClient",
-]
+__all__ = ["OpenAIClient"]

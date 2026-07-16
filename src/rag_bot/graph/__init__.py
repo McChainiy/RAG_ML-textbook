@@ -1,15 +1,5 @@
-"""RAG answer graph orchestration."""
+"""RAG graph orchestration."""
 
-from rag_bot.graph.knowledge_graph import (
-    DEFAULT_NO_ANSWER,
-    GraphResult,
-    GraphState,
-    KnowledgeGraph,
-)
+from rag_bot.graph.rag_graph import NO_ANSWER, RagGraph
 
-__all__ = [
-    "DEFAULT_NO_ANSWER",
-    "GraphResult",
-    "GraphState",
-    "KnowledgeGraph",
-]
+__all__ = ["NO_ANSWER", "RagGraph"]
