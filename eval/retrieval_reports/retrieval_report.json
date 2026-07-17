@@ -1,0 +1,256 @@
+{
+  "top_k": 5,
+  "queries": [
+    {
+      "id": "q001",
+      "question": "What is dropout and why does it help with overfitting?",
+      "hit": 1.0,
+      "recall": 1.0,
+      "precision": 0.4,
+      "mrr": 0.5,
+      "ap": 0.5833333333333333,
+      "ndcg": 0.6934264036172708,
+      "expected_article_ids": [
+        "5.6.0",
+        "5.6.1"
+      ],
+      "retrieved_article_ids": [
+        "5.6.4",
+        "5.6.0",
+        "5.6.1",
+        "5.6.2",
+        "5.5.4"
+      ]
+    },
+    {
+      "id": "q002",
+      "question": "How does linear regression model a numerical target?",
+      "hit": 1.0,
+      "recall": 1.0,
+      "precision": 0.4,
+      "mrr": 1.0,
+      "ap": 0.75,
+      "ndcg": 0.8772153153380493,
+      "expected_article_ids": [
+        "3.1.0",
+        "3.1.1"
+      ],
+      "retrieved_article_ids": [
+        "3.1.1",
+        "3.5.1",
+        "3.1.5",
+        "3.1.0",
+        "2.2.3"
+      ]
+    },
+    {
+      "id": "q003",
+      "question": "What is softmax regression used for in classification?",
+      "hit": 1.0,
+      "recall": 0.5,
+      "precision": 0.2,
+      "mrr": 0.2,
+      "ap": 0.1,
+      "ndcg": 0.23719771276929622,
+      "expected_article_ids": [
+        "4.1.0",
+        "4.4.0"
+      ],
+      "retrieved_article_ids": [
+        "4.1.1",
+        "4.4.2",
+        "4.4.7",
+        "4.5.1",
+        "4.4.0"
+      ]
+    },
+    {
+      "id": "q004",
+      "question": "What are input gates, forget gates, and output gates in an LSTM?",
+      "hit": 1.0,
+      "recall": 0.5,
+      "precision": 0.2,
+      "mrr": 1.0,
+      "ap": 0.5,
+      "ndcg": 0.6131471927654584,
+      "expected_article_ids": [
+        "10.1.0",
+        "10.1.1"
+      ],
+      "retrieved_article_ids": [
+        "10.1.1",
+        "10.1.4",
+        "10.2.1",
+        "10.2.6",
+        "10.2.7"
+      ]
+    },
+    {
+      "id": "q005",
+      "question": "How do queries, keys, and values work in attention?",
+      "hit": 1.0,
+      "recall": 0.5,
+      "precision": 0.2,
+      "mrr": 0.2,
+      "ap": 0.1,
+      "ndcg": 0.23719771276929622,
+      "expected_article_ids": [
+        "11.1.0",
+        "11.2.0"
+      ],
+      "retrieved_article_ids": [
+        "11.1.2",
+        "11.3.4",
+        "11.1.3",
+        "11.5.1",
+        "11.1.0"
+      ]
+    },
+    {
+      "id": "q006",
+      "question": "What is dot product attention?",
+      "hit": 1.0,
+      "recall": 0.5,
+      "precision": 0.2,
+      "mrr": 0.2,
+      "ap": 0.1,
+      "ndcg": 0.23719771276929622,
+      "expected_article_ids": [
+        "11.3.0",
+        "11.3.1"
+      ],
+      "retrieved_article_ids": [
+        "11.3.5",
+        "11.3.3",
+        "11.3.6",
+        "11.3.4",
+        "11.3.1"
+      ]
+    },
+    {
+      "id": "q007",
+      "question": "What is self-attention and why is positional encoding needed?",
+      "hit": 1.0,
+      "recall": 0.5,
+      "precision": 0.2,
+      "mrr": 0.25,
+      "ap": 0.125,
+      "ndcg": 0.2640681225725909,
+      "expected_article_ids": [
+        "11.6.0",
+        "11.6.1"
+      ],
+      "retrieved_article_ids": [
+        "11.6.3",
+        "11.6.5",
+        "11.6.4",
+        "11.6.0",
+        "11.7.1"
+      ]
+    },
+    {
+      "id": "q008",
+      "question": "Why does Adagrad adapt learning rates for sparse features?",
+      "hit": 1.0,
+      "recall": 0.5,
+      "precision": 0.2,
+      "mrr": 0.5,
+      "ap": 0.25,
+      "ndcg": 0.38685280723454163,
+      "expected_article_ids": [
+        "12.7.0",
+        "12.7.1"
+      ],
+      "retrieved_article_ids": [
+        "12.7.6",
+        "12.7.1",
+        "12.8.0",
+        "12.9.3",
+        "12.9.0"
+      ]
+    },
+    {
+      "id": "q009",
+      "question": "Why are one-hot vectors a bad representation for words?",
+      "hit": 1.0,
+      "recall": 1.0,
+      "precision": 0.4,
+      "mrr": 1.0,
+      "ap": 0.75,
+      "ndcg": 0.8772153153380493,
+      "expected_article_ids": [
+        "15.1.0",
+        "15.1.1"
+      ],
+      "retrieved_article_ids": [
+        "15.1.1",
+        "15.1.5",
+        "16.2.4",
+        "15.1.0",
+        "15.1.2"
+      ]
+    },
+    {
+      "id": "q010",
+      "question": "How does negative sampling train word embeddings?",
+      "hit": 1.0,
+      "recall": 1.0,
+      "precision": 0.2,
+      "mrr": 0.5,
+      "ap": 0.5,
+      "ndcg": 0.6309297535714575,
+      "expected_article_ids": [
+        "15.2.1"
+      ],
+      "retrieved_article_ids": [
+        "15.4.4",
+        "15.2.1",
+        "15.3.4",
+        "15.2.4",
+        "15.4.2"
+      ]
+    },
+    {
+      "id": "q011",
+      "question": "What does perplexity measure in a language model?",
+      "hit": 1.0,
+      "recall": 1.0,
+      "precision": 0.4,
+      "mrr": 1.0,
+      "ap": 0.75,
+      "ndcg": 0.8772153153380493,
+      "expected_article_ids": [
+        "9.3.0",
+        "9.3.2"
+      ],
+      "retrieved_article_ids": [
+        "9.3.2",
+        "9.3.4",
+        "10.3.4",
+        "9.3.0",
+        "9.3.1"
+      ]
+    },
+    {
+      "id": "q012",
+      "question": "How do residual blocks help train deep neural networks?",
+      "hit": 1.0,
+      "recall": 0.5,
+      "precision": 0.2,
+      "mrr": 0.5,
+      "ap": 0.25,
+      "ndcg": 0.38685280723454163,
+      "expected_article_ids": [
+        "8.6.0",
+        "8.6.2"
+      ],
+      "retrieved_article_ids": [
+        "8.6.1",
+        "8.6.2",
+        "8.6.6",
+        "14.13.4",
+        "8.6.7"
+      ]
+    }
+  ]
+}

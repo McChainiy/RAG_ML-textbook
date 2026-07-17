@@ -1,0 +1,1149 @@
+{
+  "top_k": 5,
+  "queries": [
+    {
+      "id": "synthetic_0222",
+      "question": "When is Vectorization for Speed useful in a machine learning workflow?",
+      "hit": 1.0,
+      "recall": 1.0,
+      "precision": 0.2,
+      "mrr": 0.5,
+      "ap": 0.5,
+      "ndcg": 0.6309297535714575,
+      "expected_article_ids": [
+        "3.1.2"
+      ],
+      "retrieved_article_ids": [
+        "12.5.6",
+        "3.1.2",
+        "13.4.8",
+        "3.3.4",
+        "13.4.5"
+      ]
+    },
+    {
+      "id": "synthetic_0225",
+      "question": "When is The Sequential Module useful in a machine learning workflow?",
+      "hit": 1.0,
+      "recall": 1.0,
+      "precision": 0.2,
+      "mrr": 0.3333333333333333,
+      "ap": 0.3333333333333333,
+      "ndcg": 0.5,
+      "expected_article_ids": [
+        "6.1.2"
+      ],
+      "retrieved_article_ids": [
+        "6.1.4",
+        "1.3.1",
+        "6.1.2",
+        "9.1.0",
+        "3.3.4"
+      ]
+    },
+    {
+      "id": "synthetic_0227",
+      "question": "When is AlexNet useful in a machine learning workflow?",
+      "hit": 1.0,
+      "recall": 1.0,
+      "precision": 0.2,
+      "mrr": 0.5,
+      "ap": 0.5,
+      "ndcg": 0.6309297535714575,
+      "expected_article_ids": [
+        "8.1.2"
+      ],
+      "retrieved_article_ids": [
+        "8.1.4",
+        "8.1.2",
+        "8.1.3",
+        "8.1.1",
+        "8.1.0"
+      ]
+    },
+    {
+      "id": "synthetic_0230",
+      "question": "When is Attention Pooling by Similarity useful in a machine learning workflow?",
+      "hit": 0.0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "mrr": 0.0,
+      "ap": 0.0,
+      "ndcg": 0.0,
+      "expected_article_ids": [
+        "11.2.0"
+      ],
+      "retrieved_article_ids": [
+        "7.5.4",
+        "11.5.0",
+        "11.5.3",
+        "11.1.2",
+        "16.5.3"
+      ]
+    },
+    {
+      "id": "synthetic_0232",
+      "question": "When is Hybrid Programming useful in a machine learning workflow?",
+      "hit": 1.0,
+      "recall": 1.0,
+      "precision": 0.2,
+      "mrr": 0.5,
+      "ap": 0.5,
+      "ndcg": 0.6309297535714575,
+      "expected_article_ids": [
+        "13.1.2"
+      ],
+      "retrieved_article_ids": [
+        "13.1.4",
+        "13.1.2",
+        "13.1.3",
+        "13.1.5",
+        "1.5.0"
+      ]
+    },
+    {
+      "id": "synthetic_0235",
+      "question": "When is Preprocessing the Dataset useful in a machine learning workflow?",
+      "hit": 0.0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "mrr": 0.0,
+      "ap": 0.0,
+      "ndcg": 0.0,
+      "expected_article_ids": [
+        "16.1.2"
+      ],
+      "retrieved_article_ids": [
+        "1.2.1",
+        "5.7.4",
+        "2.2.4",
+        "2.2.0",
+        "3.3.4"
+      ]
+    },
+    {
+      "id": "synthetic_0237",
+      "question": "When is Generator useful in a machine learning workflow?",
+      "hit": 0.0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "mrr": 0.0,
+      "ap": 0.0,
+      "ndcg": 0.0,
+      "expected_article_ids": [
+        "20.1.2"
+      ],
+      "retrieved_article_ids": [
+        "20.1.0",
+        "1.5.0",
+        "3.3.4",
+        "1.3.2",
+        "3.3.0"
+      ]
+    },
+    {
+      "id": "synthetic_0240",
+      "question": "When is operations in Data Manipulation useful in a machine learning workflow?",
+      "hit": 0.0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "mrr": 0.0,
+      "ap": 0.0,
+      "ndcg": 0.0,
+      "expected_article_ids": [
+        "2.1.3"
+      ],
+      "retrieved_article_ids": [
+        "1.2.1",
+        "3.3.4",
+        "1.2.2",
+        "5.7.9",
+        "2.2.4"
+      ]
+    },
+    {
+      "id": "synthetic_0342",
+      "question": "How does Loss Function differ from Softmax Regression?",
+      "hit": 1.0,
+      "recall": 0.5,
+      "precision": 0.2,
+      "mrr": 1.0,
+      "ap": 0.5,
+      "ndcg": 0.6131471927654584,
+      "expected_article_ids": [
+        "4.1.0",
+        "4.1.2"
+      ],
+      "retrieved_article_ids": [
+        "4.1.2",
+        "4.1.1",
+        "4.4.3",
+        "4.1.4",
+        "15.2.3"
+      ]
+    },
+    {
+      "id": "synthetic_0345",
+      "question": "How does Constraining the MLP differ from From Fully Connected Layers to Convolutions?",
+      "hit": 1.0,
+      "recall": 0.5,
+      "precision": 0.2,
+      "mrr": 0.2,
+      "ap": 0.1,
+      "ndcg": 0.23719771276929622,
+      "expected_article_ids": [
+        "7.1.0",
+        "7.1.2"
+      ],
+      "retrieved_article_ids": [
+        "5.2.0",
+        "5.1.1",
+        "8.7.1",
+        "5.2.2",
+        "7.1.2"
+      ]
+    },
+    {
+      "id": "synthetic_0347",
+      "question": "How does Sequence Models differ from Working with Sequences?",
+      "hit": 1.0,
+      "recall": 1.0,
+      "precision": 0.4,
+      "mrr": 1.0,
+      "ap": 0.75,
+      "ndcg": 0.8772153153380493,
+      "expected_article_ids": [
+        "9.1.0",
+        "9.1.2"
+      ],
+      "retrieved_article_ids": [
+        "9.1.0",
+        "1.3.1",
+        "9.1.5",
+        "9.1.2",
+        "9.3.1"
+      ]
+    },
+    {
+      "id": "synthetic_0350",
+      "question": "How does Optimization Challenges in Deep Learning differ from Optimization and Deep Learning?",
+      "hit": 1.0,
+      "recall": 0.5,
+      "precision": 0.2,
+      "mrr": 1.0,
+      "ap": 0.5,
+      "ndcg": 0.6131471927654584,
+      "expected_article_ids": [
+        "12.1.0",
+        "12.1.2"
+      ],
+      "retrieved_article_ids": [
+        "12.1.0",
+        "12.1.1",
+        "5.5.0",
+        "1.2.4",
+        "12.2.0"
+      ]
+    },
+    {
+      "id": "synthetic_0352",
+      "question": "How does Training with Image Augmentation differ from Image Augmentation?",
+      "hit": 1.0,
+      "recall": 0.5,
+      "precision": 0.2,
+      "mrr": 0.3333333333333333,
+      "ap": 0.16666666666666666,
+      "ndcg": 0.3065735963827292,
+      "expected_article_ids": [
+        "14.1.0",
+        "14.1.2"
+      ],
+      "retrieved_article_ids": [
+        "14.1.4",
+        "14.1.3",
+        "14.1.0",
+        "14.13.2",
+        "14.1.1"
+      ]
+    },
+    {
+      "id": "synthetic_0355",
+      "question": "How does Return and Discount Factor differ from Markov Decision Process (MDP)?",
+      "hit": 1.0,
+      "recall": 1.0,
+      "precision": 0.4,
+      "mrr": 0.5,
+      "ap": 0.5833333333333333,
+      "ndcg": 0.6934264036172708,
+      "expected_article_ids": [
+        "17.1.0",
+        "17.1.2"
+      ],
+      "retrieved_article_ids": [
+        "17.1.1",
+        "17.1.0",
+        "17.1.2",
+        "17.1.4",
+        "17.1.3"
+      ]
+    },
+    {
+      "id": "synthetic_0357",
+      "question": "How does Explicit Feedback and Implicit Feedback differ from Overview of Recommender Systems?",
+      "hit": 1.0,
+      "recall": 0.5,
+      "precision": 0.2,
+      "mrr": 0.5,
+      "ap": 0.25,
+      "ndcg": 0.38685280723454163,
+      "expected_article_ids": [
+        "21.1.0",
+        "21.1.2"
+      ],
+      "retrieved_article_ids": [
+        "21.1.4",
+        "21.1.2",
+        "21.5.0",
+        "21.6.0",
+        "21.1.1"
+      ]
+    },
+    {
+      "id": "synthetic_0360",
+      "question": "How does The Normal Distribution and Squared Loss differ from Linear Regression?",
+      "hit": 1.0,
+      "recall": 0.5,
+      "precision": 0.2,
+      "mrr": 1.0,
+      "ap": 0.5,
+      "ndcg": 0.6131471927654584,
+      "expected_article_ids": [
+        "3.1.0",
+        "3.1.3"
+      ],
+      "retrieved_article_ids": [
+        "3.1.3",
+        "3.4.2",
+        "3.5.2",
+        "3.1.1",
+        "3.1.5"
+      ]
+    },
+    {
+      "id": "synthetic_0042",
+      "question": "What does the book explain about Vectorization for Speed?",
+      "hit": 1.0,
+      "recall": 1.0,
+      "precision": 0.2,
+      "mrr": 1.0,
+      "ap": 1.0,
+      "ndcg": 1.0,
+      "expected_article_ids": [
+        "3.1.2"
+      ],
+      "retrieved_article_ids": [
+        "3.1.2",
+        "A.1.1",
+        "A.1.10",
+        "12.5.6",
+        "13.4.8"
+      ]
+    },
+    {
+      "id": "synthetic_0045",
+      "question": "What does the book explain about The Sequential Module?",
+      "hit": 1.0,
+      "recall": 1.0,
+      "precision": 0.2,
+      "mrr": 1.0,
+      "ap": 1.0,
+      "ndcg": 1.0,
+      "expected_article_ids": [
+        "6.1.2"
+      ],
+      "retrieved_article_ids": [
+        "6.1.2",
+        "6.1.4",
+        "6.1.5",
+        "3.2.2",
+        "6.1.0"
+      ]
+    },
+    {
+      "id": "synthetic_0047",
+      "question": "What does the book explain about AlexNet?",
+      "hit": 1.0,
+      "recall": 1.0,
+      "precision": 0.2,
+      "mrr": 1.0,
+      "ap": 1.0,
+      "ndcg": 1.0,
+      "expected_article_ids": [
+        "8.1.2"
+      ],
+      "retrieved_article_ids": [
+        "8.1.2",
+        "8.1.4",
+        "8.8.0",
+        "8.1.0",
+        "8.1.5"
+      ]
+    },
+    {
+      "id": "synthetic_0050",
+      "question": "What does the book explain about Attention Pooling by Similarity?",
+      "hit": 0.0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "mrr": 0.0,
+      "ap": 0.0,
+      "ndcg": 0.0,
+      "expected_article_ids": [
+        "11.2.0"
+      ],
+      "retrieved_article_ids": [
+        "11.1.2",
+        "11.5.0",
+        "11.5.3",
+        "7.5.4",
+        "16.5.3"
+      ]
+    },
+    {
+      "id": "synthetic_0052",
+      "question": "What does the book explain about Hybrid Programming?",
+      "hit": 1.0,
+      "recall": 1.0,
+      "precision": 0.2,
+      "mrr": 0.3333333333333333,
+      "ap": 0.3333333333333333,
+      "ndcg": 0.5,
+      "expected_article_ids": [
+        "13.1.2"
+      ],
+      "retrieved_article_ids": [
+        "13.1.3",
+        "13.1.4",
+        "13.1.2",
+        "13.1.5",
+        "4.5.4"
+      ]
+    },
+    {
+      "id": "synthetic_0055",
+      "question": "What does the book explain about Preprocessing the Dataset?",
+      "hit": 0.0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "mrr": 0.0,
+      "ap": 0.0,
+      "ndcg": 0.0,
+      "expected_article_ids": [
+        "16.1.2"
+      ],
+      "retrieved_article_ids": [
+        "5.7.4",
+        "2.2.4",
+        "2.2.0",
+        "14.14.9",
+        "9.2.0"
+      ]
+    },
+    {
+      "id": "synthetic_0057",
+      "question": "What does the book explain about Generator?",
+      "hit": 1.0,
+      "recall": 1.0,
+      "precision": 0.2,
+      "mrr": 0.2,
+      "ap": 0.2,
+      "ndcg": 0.38685280723454163,
+      "expected_article_ids": [
+        "20.1.2"
+      ],
+      "retrieved_article_ids": [
+        "20.1.0",
+        "20.1.5",
+        "20.2.2",
+        "20.1.4",
+        "20.1.2"
+      ]
+    },
+    {
+      "id": "synthetic_0060",
+      "question": "What does the book explain about operations in Data Manipulation?",
+      "hit": 0.0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "mrr": 0.0,
+      "ap": 0.0,
+      "ndcg": 0.0,
+      "expected_article_ids": [
+        "2.1.3"
+      ],
+      "retrieved_article_ids": [
+        "1.2.2",
+        "A.1.0",
+        "2.2.4",
+        "3.3.4",
+        "2.2.0"
+      ]
+    },
+    {
+      "id": "synthetic_0102",
+      "question": "Why does Vectorization for Speed matter in Linear Regression?",
+      "hit": 1.0,
+      "recall": 1.0,
+      "precision": 0.2,
+      "mrr": 1.0,
+      "ap": 1.0,
+      "ndcg": 1.0,
+      "expected_article_ids": [
+        "3.1.2"
+      ],
+      "retrieved_article_ids": [
+        "3.1.2",
+        "12.5.6",
+        "3.1.1",
+        "A.1.10",
+        "A.1.3"
+      ]
+    },
+    {
+      "id": "synthetic_0105",
+      "question": "Why does The Sequential Module matter in Layers and Modules?",
+      "hit": 1.0,
+      "recall": 1.0,
+      "precision": 0.2,
+      "mrr": 0.5,
+      "ap": 0.5,
+      "ndcg": 0.6309297535714575,
+      "expected_article_ids": [
+        "6.1.2"
+      ],
+      "retrieved_article_ids": [
+        "6.1.4",
+        "6.1.2",
+        "6.1.0",
+        "6.1.5",
+        "6.1.3"
+      ]
+    },
+    {
+      "id": "synthetic_0107",
+      "question": "Why does AlexNet matter in Deep Convolutional Neural Networks (AlexNet)?",
+      "hit": 1.0,
+      "recall": 1.0,
+      "precision": 0.2,
+      "mrr": 0.5,
+      "ap": 0.5,
+      "ndcg": 0.6309297535714575,
+      "expected_article_ids": [
+        "8.1.2"
+      ],
+      "retrieved_article_ids": [
+        "8.1.4",
+        "8.1.2",
+        "8.2.4",
+        "8.1.1",
+        "8.3.4"
+      ]
+    },
+    {
+      "id": "synthetic_0110",
+      "question": "Why does Attention Pooling by Similarity matter in Attention Mechanisms and Transformers?",
+      "hit": 0.0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "mrr": 0.0,
+      "ap": 0.0,
+      "ndcg": 0.0,
+      "expected_article_ids": [
+        "11.2.0"
+      ],
+      "retrieved_article_ids": [
+        "11.3.5",
+        "11.5.0",
+        "11.1.2",
+        "11.7.0",
+        "11.1.0"
+      ]
+    },
+    {
+      "id": "synthetic_0112",
+      "question": "Why does Hybrid Programming matter in Compilers and Interpreters?",
+      "hit": 1.0,
+      "recall": 1.0,
+      "precision": 0.2,
+      "mrr": 0.25,
+      "ap": 0.25,
+      "ndcg": 0.43067655807339306,
+      "expected_article_ids": [
+        "13.1.2"
+      ],
+      "retrieved_article_ids": [
+        "13.1.4",
+        "13.1.3",
+        "13.1.1",
+        "13.1.2",
+        "13.1.5"
+      ]
+    },
+    {
+      "id": "synthetic_0115",
+      "question": "Why does Preprocessing the Dataset matter in Sentiment Analysis and the Dataset?",
+      "hit": 0.0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "mrr": 0.0,
+      "ap": 0.0,
+      "ndcg": 0.0,
+      "expected_article_ids": [
+        "16.1.2"
+      ],
+      "retrieved_article_ids": [
+        "16.1.5",
+        "16.1.0",
+        "16.1.6",
+        "16.2.0",
+        "5.7.4"
+      ]
+    },
+    {
+      "id": "synthetic_0117",
+      "question": "Why does Generator matter in Generative Adversarial Networks?",
+      "hit": 0.0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "mrr": 0.0,
+      "ap": 0.0,
+      "ndcg": 0.0,
+      "expected_article_ids": [
+        "20.1.2"
+      ],
+      "retrieved_article_ids": [
+        "20.1.5",
+        "20.1.0",
+        "20.2.4",
+        "20.1.4",
+        "20.2.5"
+      ]
+    },
+    {
+      "id": "synthetic_0120",
+      "question": "Why does operations in Data Manipulation matter in Data Manipulation?",
+      "hit": 0.0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "mrr": 0.0,
+      "ap": 0.0,
+      "ndcg": 0.0,
+      "expected_article_ids": [
+        "2.1.3"
+      ],
+      "retrieved_article_ids": [
+        "1.2.1",
+        "2.2.4",
+        "3.3.4",
+        "A.1.0",
+        "A.1.4"
+      ]
+    },
+    {
+      "id": "synthetic_0282",
+      "question": "What key mathematical or modeling idea does Vectorization for Speed introduce?",
+      "hit": 1.0,
+      "recall": 1.0,
+      "precision": 0.2,
+      "mrr": 1.0,
+      "ap": 1.0,
+      "ndcg": 1.0,
+      "expected_article_ids": [
+        "3.1.2"
+      ],
+      "retrieved_article_ids": [
+        "3.1.2",
+        "A.1.10",
+        "A.1.1",
+        "12.5.6",
+        "13.4.8"
+      ]
+    },
+    {
+      "id": "synthetic_0285",
+      "question": "What key mathematical or modeling idea does The Sequential Module introduce?",
+      "hit": 1.0,
+      "recall": 1.0,
+      "precision": 0.2,
+      "mrr": 1.0,
+      "ap": 1.0,
+      "ndcg": 1.0,
+      "expected_article_ids": [
+        "6.1.2"
+      ],
+      "retrieved_article_ids": [
+        "6.1.2",
+        "6.1.4",
+        "6.1.5",
+        "3.2.2",
+        "6.1.3"
+      ]
+    },
+    {
+      "id": "synthetic_0287",
+      "question": "What key mathematical or modeling idea does AlexNet introduce?",
+      "hit": 1.0,
+      "recall": 1.0,
+      "precision": 0.2,
+      "mrr": 1.0,
+      "ap": 1.0,
+      "ndcg": 1.0,
+      "expected_article_ids": [
+        "8.1.2"
+      ],
+      "retrieved_article_ids": [
+        "8.1.2",
+        "8.1.4",
+        "8.3.0",
+        "8.1.1",
+        "8.2.0"
+      ]
+    },
+    {
+      "id": "synthetic_0290",
+      "question": "What key mathematical or modeling idea does Attention Pooling by Similarity introduce?",
+      "hit": 0.0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "mrr": 0.0,
+      "ap": 0.0,
+      "ndcg": 0.0,
+      "expected_article_ids": [
+        "11.2.0"
+      ],
+      "retrieved_article_ids": [
+        "11.1.2",
+        "11.5.0",
+        "7.5.4",
+        "11.1.0",
+        "11.5.3"
+      ]
+    },
+    {
+      "id": "synthetic_0292",
+      "question": "What key mathematical or modeling idea does Hybrid Programming introduce?",
+      "hit": 1.0,
+      "recall": 1.0,
+      "precision": 0.2,
+      "mrr": 0.3333333333333333,
+      "ap": 0.3333333333333333,
+      "ndcg": 0.5,
+      "expected_article_ids": [
+        "13.1.2"
+      ],
+      "retrieved_article_ids": [
+        "13.1.4",
+        "13.1.3",
+        "13.1.2",
+        "13.1.5",
+        "4.5.4"
+      ]
+    },
+    {
+      "id": "synthetic_0295",
+      "question": "What key mathematical or modeling idea does Preprocessing the Dataset introduce?",
+      "hit": 0.0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "mrr": 0.0,
+      "ap": 0.0,
+      "ndcg": 0.0,
+      "expected_article_ids": [
+        "16.1.2"
+      ],
+      "retrieved_article_ids": [
+        "5.7.4",
+        "5.7.9",
+        "1.2.1",
+        "12.7.1",
+        "2.2.4"
+      ]
+    },
+    {
+      "id": "synthetic_0297",
+      "question": "What key mathematical or modeling idea does Generator introduce?",
+      "hit": 1.0,
+      "recall": 1.0,
+      "precision": 0.2,
+      "mrr": 0.5,
+      "ap": 0.5,
+      "ndcg": 0.6309297535714575,
+      "expected_article_ids": [
+        "20.1.2"
+      ],
+      "retrieved_article_ids": [
+        "20.1.0",
+        "20.1.2",
+        "1.5.0",
+        "20.2.2",
+        "20.1.5"
+      ]
+    },
+    {
+      "id": "synthetic_0300",
+      "question": "What key mathematical or modeling idea does operations in Data Manipulation introduce?",
+      "hit": 0.0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "mrr": 0.0,
+      "ap": 0.0,
+      "ndcg": 0.0,
+      "expected_article_ids": [
+        "2.1.3"
+      ],
+      "retrieved_article_ids": [
+        "3.3.4",
+        "1.2.1",
+        "1.2.2",
+        "A.1.0",
+        "21.10.5"
+      ]
+    },
+    {
+      "id": "synthetic_0402",
+      "question": "How do Anchor Boxes, Generating Multiple Anchor Boxes, and Intersection over Union (IoU) fit together in Anchor Boxes?",
+      "hit": 1.0,
+      "recall": 0.3333333333333333,
+      "precision": 0.2,
+      "mrr": 0.5,
+      "ap": 0.16666666666666666,
+      "ndcg": 0.2960819109658652,
+      "expected_article_ids": [
+        "14.4.0",
+        "14.4.1",
+        "14.4.2"
+      ],
+      "retrieved_article_ids": [
+        "14.4.5",
+        "14.4.2",
+        "14.5.0",
+        "14.4.6",
+        "14.4.3"
+      ]
+    },
+    {
+      "id": "synthetic_0405",
+      "question": "How do Network in Network (NiN), NiN Blocks, and NiN Model fit together in Network in Network (NiN)?",
+      "hit": 1.0,
+      "recall": 1.0,
+      "precision": 0.6,
+      "mrr": 1.0,
+      "ap": 0.9166666666666666,
+      "ndcg": 0.9674679834891693,
+      "expected_article_ids": [
+        "8.3.0",
+        "8.3.1",
+        "8.3.2"
+      ],
+      "retrieved_article_ids": [
+        "8.3.2",
+        "8.3.1",
+        "8.3.5",
+        "8.3.0",
+        "8.8.0"
+      ]
+    },
+    {
+      "id": "synthetic_0407",
+      "question": "How do Matrix Factorization, The Matrix Factorization Model, and Model Implementation fit together in Matrix Factorization?",
+      "hit": 1.0,
+      "recall": 0.6666666666666666,
+      "precision": 0.4,
+      "mrr": 0.5,
+      "ap": 0.38888888888888884,
+      "ndcg": 0.5307212739772434,
+      "expected_article_ids": [
+        "21.3.0",
+        "21.3.1",
+        "21.3.2"
+      ],
+      "retrieved_article_ids": [
+        "21.3.5",
+        "21.3.0",
+        "21.3.1",
+        "21.9.0",
+        "21.9.1"
+      ]
+    },
+    {
+      "id": "synthetic_0410",
+      "question": "How do Deep Recurrent Neural Networks, implementation from scratch in Deep Recurrent Neural Networks, and concise implementation in Deep Recurrent Neural Networks fit together in Deep Recurrent Neural Networks?",
+      "hit": 1.0,
+      "recall": 0.3333333333333333,
+      "precision": 0.2,
+      "mrr": 0.5,
+      "ap": 0.16666666666666666,
+      "ndcg": 0.2960819109658652,
+      "expected_article_ids": [
+        "10.3.0",
+        "10.3.1",
+        "10.3.2"
+      ],
+      "retrieved_article_ids": [
+        "8.7.1",
+        "10.3.0",
+        "9.6.3",
+        "10.3.3",
+        "9.6.0"
+      ]
+    },
+    {
+      "id": "synthetic_0412",
+      "question": "How do The Bahdanau Attention Mechanism, model in The Bahdanau Attention Mechanism, and Defining the Decoder with Attention fit together in The Bahdanau Attention Mechanism?",
+      "hit": 1.0,
+      "recall": 0.3333333333333333,
+      "precision": 0.2,
+      "mrr": 0.2,
+      "ap": 0.06666666666666667,
+      "ndcg": 0.18154179253735267,
+      "expected_article_ids": [
+        "11.4.0",
+        "11.4.1",
+        "11.4.2"
+      ],
+      "retrieved_article_ids": [
+        "11.4.4",
+        "16.5.3",
+        "16.5.1",
+        "11.7.1",
+        "11.4.2"
+      ]
+    },
+    {
+      "id": "synthetic_0415",
+      "question": "How do Linear Algebra, Scalars, and Vectors fit together in Linear Algebra?",
+      "hit": 0.0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "mrr": 0.0,
+      "ap": 0.0,
+      "ndcg": 0.0,
+      "expected_article_ids": [
+        "2.3.0",
+        "2.3.1",
+        "2.3.2"
+      ],
+      "retrieved_article_ids": [
+        "A.1.10",
+        "2.3.12",
+        "A.1.4",
+        "A.1.1",
+        "A.1.0"
+      ]
+    },
+    {
+      "id": "synthetic_0417",
+      "question": "How do Numerical Stability and Initialization, Vanishing and Exploding Gradients, and Parameter Initialization fit together in Numerical Stability and Initialization?",
+      "hit": 1.0,
+      "recall": 1.0,
+      "precision": 0.6,
+      "mrr": 0.5,
+      "ap": 0.6388888888888888,
+      "ndcg": 0.7328286204777911,
+      "expected_article_ids": [
+        "5.4.0",
+        "5.4.1",
+        "5.4.2"
+      ],
+      "retrieved_article_ids": [
+        "5.4.3",
+        "5.4.2",
+        "5.4.0",
+        "5.4.1",
+        "12.1.3"
+      ]
+    },
+    {
+      "id": "synthetic_0420",
+      "question": "How do Multi-Branch Networks (GoogLeNet), Inception Blocks, and GoogLeNet Model fit together in Multi-Branch Networks (GoogLeNet)?",
+      "hit": 1.0,
+      "recall": 1.0,
+      "precision": 0.6,
+      "mrr": 1.0,
+      "ap": 1.0,
+      "ndcg": 1.0,
+      "expected_article_ids": [
+        "8.4.0",
+        "8.4.1",
+        "8.4.2"
+      ],
+      "retrieved_article_ids": [
+        "8.4.1",
+        "8.4.2",
+        "8.4.0",
+        "8.4.5",
+        "8.6.3"
+      ]
+    },
+    {
+      "id": "synthetic_0162",
+      "question": "How does the book approach Vectorization for Speed?",
+      "hit": 1.0,
+      "recall": 1.0,
+      "precision": 0.2,
+      "mrr": 1.0,
+      "ap": 1.0,
+      "ndcg": 1.0,
+      "expected_article_ids": [
+        "3.1.2"
+      ],
+      "retrieved_article_ids": [
+        "3.1.2",
+        "12.5.6",
+        "13.4.8",
+        "A.1.1",
+        "A.1.10"
+      ]
+    },
+    {
+      "id": "synthetic_0165",
+      "question": "How does the book approach The Sequential Module?",
+      "hit": 1.0,
+      "recall": 1.0,
+      "precision": 0.2,
+      "mrr": 1.0,
+      "ap": 1.0,
+      "ndcg": 1.0,
+      "expected_article_ids": [
+        "6.1.2"
+      ],
+      "retrieved_article_ids": [
+        "6.1.2",
+        "6.1.5",
+        "6.1.4",
+        "3.2.2",
+        "13.1.2"
+      ]
+    },
+    {
+      "id": "synthetic_0167",
+      "question": "How does the book approach AlexNet?",
+      "hit": 1.0,
+      "recall": 1.0,
+      "precision": 0.2,
+      "mrr": 1.0,
+      "ap": 1.0,
+      "ndcg": 1.0,
+      "expected_article_ids": [
+        "8.1.2"
+      ],
+      "retrieved_article_ids": [
+        "8.1.2",
+        "8.1.4",
+        "8.1.3",
+        "8.2.0",
+        "8.8.0"
+      ]
+    },
+    {
+      "id": "synthetic_0170",
+      "question": "How does the book approach Attention Pooling by Similarity?",
+      "hit": 0.0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "mrr": 0.0,
+      "ap": 0.0,
+      "ndcg": 0.0,
+      "expected_article_ids": [
+        "11.2.0"
+      ],
+      "retrieved_article_ids": [
+        "11.1.2",
+        "11.5.0",
+        "11.5.3",
+        "11.1.3",
+        "16.5.1"
+      ]
+    },
+    {
+      "id": "synthetic_0172",
+      "question": "How does the book approach Hybrid Programming?",
+      "hit": 1.0,
+      "recall": 1.0,
+      "precision": 0.2,
+      "mrr": 0.5,
+      "ap": 0.5,
+      "ndcg": 0.6309297535714575,
+      "expected_article_ids": [
+        "13.1.2"
+      ],
+      "retrieved_article_ids": [
+        "13.1.4",
+        "13.1.2",
+        "13.1.3",
+        "13.1.5",
+        "4.5.4"
+      ]
+    },
+    {
+      "id": "synthetic_0175",
+      "question": "How does the book approach Preprocessing the Dataset?",
+      "hit": 0.0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "mrr": 0.0,
+      "ap": 0.0,
+      "ndcg": 0.0,
+      "expected_article_ids": [
+        "16.1.2"
+      ],
+      "retrieved_article_ids": [
+        "2.2.4",
+        "5.7.4",
+        "2.2.0",
+        "9.2.1",
+        "9.2.0"
+      ]
+    },
+    {
+      "id": "synthetic_0177",
+      "question": "How does the book approach Generator?",
+      "hit": 1.0,
+      "recall": 1.0,
+      "precision": 0.2,
+      "mrr": 0.2,
+      "ap": 0.2,
+      "ndcg": 0.38685280723454163,
+      "expected_article_ids": [
+        "20.1.2"
+      ],
+      "retrieved_article_ids": [
+        "20.1.0",
+        "20.1.5",
+        "20.2.2",
+        "20.1.4",
+        "20.1.2"
+      ]
+    },
+    {
+      "id": "synthetic_0180",
+      "question": "How does the book approach operations in Data Manipulation?",
+      "hit": 0.0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "mrr": 0.0,
+      "ap": 0.0,
+      "ndcg": 0.0,
+      "expected_article_ids": [
+        "2.1.3"
+      ],
+      "retrieved_article_ids": [
+        "1.2.2",
+        "2.2.4",
+        "A.1.0",
+        "1.2.1",
+        "2.2.0"
+      ]
+    }
+  ]
+}
