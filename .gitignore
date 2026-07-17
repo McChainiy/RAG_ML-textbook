@@ -20,3 +20,5 @@ data/raw/ml-textbook/d2l-en/
 .chroma/
 qdrant_storage/
 *.sqlite3
+
+data/

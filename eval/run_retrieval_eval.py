@@ -25,14 +25,22 @@ def main() -> int:
 
     client = QdrantClient(path=str(args.qdrant_path))
     rows = []
+    skipped = 0
     for query in queries:
+        expected = set(query.get("relevant_article_ids") or [])
+        if not expected:
+            skipped += 1
+            continue
+
         hits = search(client, args.collection, query["embedding"], args.top_k * 4)
         ranked_article_ids = unique_articles([article_id(hit) for hit in hits])
-        expected = set(query["relevant_article_ids"])
         row = score_query(expected, ranked_article_ids, args.top_k)
         rows.append({"id": query["id"], "question": query["question"], **row})
 
-    print_report(rows, args.top_k)
+    if not rows:
+        raise RuntimeError("No answerable eval queries found")
+
+    print_report(rows, args.top_k, skipped)
     if args.output:
         write_json(args.output, {"top_k": args.top_k, "queries": rows})
     return 0
@@ -124,8 +132,10 @@ def ndcg(relevant_at_k: list[bool], relevant_count: int) -> float:
     return dcg / ideal if ideal else 0.0
 
 
-def print_report(rows: list[dict], top_k: int) -> None:
+def print_report(rows: list[dict], top_k: int, skipped: int = 0) -> None:
     print(f"Queries: {len(rows)}")
+    if skipped:
+        print(f"Skipped unanswerable queries: {skipped}")
     print(f"hit@{top_k}:       {mean(row['hit'] for row in rows):.3f}")
     print(f"recall@{top_k}:    {mean(row['recall'] for row in rows):.3f}")
     print(f"precision@{top_k}: {mean(row['precision'] for row in rows):.3f}")
