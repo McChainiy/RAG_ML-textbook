@@ -32,9 +32,3 @@ is often not ranked first. The main improvement target is ranking quality:
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Dev | 112 | 16 | 0.982 | 0.949 | 0.263 | 0.868 | 0.830 | 0.872 |
 | Test | 56 | 8 | 0.768 | 0.732 | 0.221 | 0.680 | 0.638 | 0.672 |
-
-### Notes
-
-- What improved:
-- What regressed:
-- Next action:
