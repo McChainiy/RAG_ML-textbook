@@ -6,15 +6,21 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import sys
 from pathlib import Path
 from statistics import mean
 
-from qdrant_client import QdrantClient
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from rag_bot.retrieval import QdrantRetriever
 
 
-EMBEDDINGS = Path("eval/query_embeddings.jsonl")
+EMBEDDINGS = Path("eval/query_embeddings/query_embeddings_dev.jsonl")
 QDRANT_PATH = Path("data/vector/qdrant")
 COLLECTION = "rag_ml_textbook"
+REPORT = Path("eval/retrieval_reports/retrieval_report_dev.json")
 
 
 def main() -> int:
@@ -23,19 +29,30 @@ def main() -> int:
     if not queries:
         raise RuntimeError(f"No cached embeddings found in {args.embeddings}")
 
-    client = QdrantClient(path=str(args.qdrant_path))
+    retriever = QdrantRetriever(
+        embedder=CachedEmbedder(queries),
+        collection=args.collection,
+        path=args.qdrant_path,
+        top_k=args.top_k,
+        min_score=args.min_score,
+    )
     rows = []
     skipped = 0
-    for query in queries:
-        expected = set(query.get("relevant_article_ids") or [])
-        if not expected:
-            skipped += 1
-            continue
+    try:
+        for query in queries:
+            expected = set(query.get("relevant_article_ids") or [])
+            if not expected:
+                skipped += 1
+                continue
 
-        hits = search(client, args.collection, query["embedding"], args.top_k * 4)
-        ranked_article_ids = unique_articles([article_id(hit) for hit in hits])
-        row = score_query(expected, ranked_article_ids, args.top_k)
-        rows.append({"id": query["id"], "question": query["question"], **row})
+            chunks = retriever.search(query["question"])
+            ranked_article_ids = unique_articles(
+                [chunk.article_id for chunk in chunks]
+            )
+            row = score_query(expected, ranked_article_ids, args.top_k)
+            rows.append({"id": query["id"], "question": query["question"], **row})
+    finally:
+        retriever.client.close()
 
     if not rows:
         raise RuntimeError("No answerable eval queries found")
@@ -52,7 +69,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--qdrant-path", type=Path, default=QDRANT_PATH)
     parser.add_argument("--collection", default=COLLECTION)
     parser.add_argument("--top-k", type=int, default=5)
-    parser.add_argument("--output", type=Path, default=Path("eval/retrieval_report.json"))
+    parser.add_argument("--min-score", type=float, default=0.2)
+    parser.add_argument("--output", type=Path, default=REPORT)
     return parser.parse_args()
 
 
@@ -61,30 +79,15 @@ def read_jsonl(path: Path) -> list[dict]:
         return [json.loads(line) for line in source if line.strip()]
 
 
-def search(client: QdrantClient, collection: str, vector: list[float], limit: int):
-    if hasattr(client, "query_points"):
-        result = client.query_points(
-            collection_name=collection,
-            query=vector,
-            limit=limit,
-            with_payload=True,
-        )
-        return list(result.points)
+class CachedEmbedder:
+    def __init__(self, queries: list[dict]) -> None:
+        self.embeddings = {
+            query["question"]: query["embedding"]
+            for query in queries
+        }
 
-    return list(
-        client.search(
-            collection_name=collection,
-            query_vector=vector,
-            limit=limit,
-            with_payload=True,
-        )
-    )
-
-
-def article_id(hit) -> str | None:
-    payload = getattr(hit, "payload", None) or {}
-    value = payload.get("article_id")
-    return str(value) if value is not None else None
+    def embed(self, question: str) -> list[float]:
+        return self.embeddings[question]
 
 
 def unique_articles(article_ids: list[str | None]) -> list[str]:

@@ -167,13 +167,11 @@ class QdrantRetriever:
         chunks_an = self.search_article_num(question)
         chunks_kw = self.search_keywords(question)
 
-        print(len(chunks_emb), len(chunks_an), len(chunks_kw))
         rrf_res = self._rrf(
             (chunks_an, ARTICLE_ID_WEIGHT, article_key),
             (chunks_kw, TITLE_WEIGHT, article_key),
             (chunks_emb, DENSE_WEIGHT, chunk_key),
         )
-        print(rrf_res)
         return rrf_res
 
     def _rrf(

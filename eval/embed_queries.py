@@ -12,8 +12,8 @@ from dotenv import load_dotenv
 from openai import OpenAI
 
 
-QUESTIONS = Path("eval/questions.jsonl")
-OUTPUT = Path("eval/query_embeddings.jsonl")
+QUESTIONS = Path("eval/questions/questions_dev.jsonl")
+OUTPUT = Path("eval/query_embeddings/query_embeddings_dev.jsonl")
 MODEL = "text-embedding-3-small"
 
 

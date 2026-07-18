@@ -11,7 +11,8 @@ for once and reused across metric runs.
 uv run python eval/embed_queries.py
 ```
 
-This reads `eval/questions.jsonl` and writes `eval/query_embeddings.jsonl`.
+By default this reads `eval/questions/questions_dev.jsonl` and writes
+`eval/query_embeddings/query_embeddings_dev.jsonl`.
 If an embedding already exists for the same `id`, it is reused.
 
 ## Synthetic Dataset

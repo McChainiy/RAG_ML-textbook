@@ -18,6 +18,13 @@ SPEC.loader.exec_module(metrics)
 
 
 class EvalMetricsTests(unittest.TestCase):
+    def test_cached_embedder_returns_saved_vector(self) -> None:
+        embedder = metrics.CachedEmbedder(
+            [{"question": "What is dropout?", "embedding": [0.1, 0.2]}]
+        )
+
+        self.assertEqual(embedder.embed("What is dropout?"), [0.1, 0.2])
+
     def test_unique_articles_preserves_first_rank(self) -> None:
         self.assertEqual(
             metrics.unique_articles(["a", "a", None, "b", "a"]),
