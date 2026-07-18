@@ -44,9 +44,9 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> int:
     args = parse_args()
-    api_key = os.getenv("API_KEY") or os.getenv("OPENAI_API_KEY")
+    api_key = os.getenv("OPENAI_API_KEY")
     if not api_key:
-        raise RuntimeError("Missing API_KEY or OPENAI_API_KEY in environment or .env")
+        raise RuntimeError("Missing OPENAI_API_KEY in environment or .env")
 
     chunks = read_chunks(args.chunks, limit=args.limit)
     if not chunks:
@@ -54,24 +54,35 @@ def main() -> int:
 
     openai = OpenAI(api_key=api_key)
     qdrant = QdrantClient(path=str(args.qdrant_path))
-    first_vector = embed(openai, args.embedding_model, chunks[0]["text"])[0]
-    ensure_collection(qdrant, args.collection, len(first_vector), args.recreate)
-
-    for start in range(0, len(chunks), args.batch_size):
-        batch = chunks[start : start + args.batch_size]
-        vectors = embed(openai, args.embedding_model, [chunk["text"] for chunk in batch])
-        qdrant.upsert(
-            collection_name=args.collection,
-            points=[
-                models.PointStruct(
-                    id=str(uuid.uuid5(uuid.NAMESPACE_URL, chunk["chunk_id"])),
-                    vector=vector,
-                    payload=payload(chunk),
+    try:
+        for start in range(0, len(chunks), args.batch_size):
+            batch = chunks[start : start + args.batch_size]
+            vectors = embed(
+                openai,
+                args.embedding_model,
+                [chunk["text"] for chunk in batch],
+            )
+            if start == 0:
+                ensure_collection(
+                    qdrant,
+                    args.collection,
+                    len(vectors[0]),
+                    args.recreate,
                 )
-                for chunk, vector in zip(batch, vectors, strict=True)
-            ],
-        )
-        print(f"Indexed {start + len(batch)}/{len(chunks)} chunks")
+            qdrant.upsert(
+                collection_name=args.collection,
+                points=[
+                    models.PointStruct(
+                        id=str(uuid.uuid5(uuid.NAMESPACE_URL, chunk["chunk_id"])),
+                        vector=vector,
+                        payload=payload(chunk),
+                    )
+                    for chunk, vector in zip(batch, vectors, strict=True)
+                ],
+            )
+            print(f"Indexed {start + len(batch)}/{len(chunks)} chunks")
+    finally:
+        qdrant.close()
 
     return 0
 
@@ -121,8 +132,12 @@ def payload(chunk: dict) -> dict:
         "section_path": chunk.get("section_path", []),
         "page_start": chunk.get("page_start"),
         "page_end": chunk.get("page_end"),
+        "source_name": chunk.get("source_name"),
         "source_url": chunk.get("source_url"),
+        "source_revision": chunk.get("source_revision"),
+        "license": chunk.get("license"),
         "license_url": chunk.get("license_url"),
+        "code_license_url": chunk.get("code_license_url"),
         "word_count": metadata.get("word_count"),
         "text_hash": metadata.get("text_hash"),
         "text": chunk["text"],

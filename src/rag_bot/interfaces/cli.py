@@ -28,7 +28,7 @@ def parse_args() -> argparse.Namespace:
         type=Path,
         default=Path(os.getenv("VECTOR_STORE_PATH", DEFAULT_QDRANT_PATH)),
     )
-    parser.add_argument("--qdrant-url", default=None)
+    parser.add_argument("--qdrant-url", default=os.getenv("QDRANT_URL") or None)
     parser.add_argument(
         "--collection",
         default=os.getenv("VECTOR_STORE_COLLECTION", DEFAULT_COLLECTION),
@@ -47,9 +47,9 @@ def parse_args() -> argparse.Namespace:
 
 
 def build_graph(args: argparse.Namespace) -> RagGraph:
-    api_key = os.getenv("API_KEY") or os.getenv("OPENAI_API_KEY")
+    api_key = os.getenv("OPENAI_API_KEY")
     if not api_key:
-        raise RuntimeError("Missing API_KEY or OPENAI_API_KEY in environment or .env")
+        raise RuntimeError("Missing OPENAI_API_KEY in environment or .env")
 
     llm = OpenAIClient(
         api_key=api_key,
@@ -112,7 +112,10 @@ def chat_loop(graph: RagGraph) -> None:
 def main() -> int:
     args = parse_args()
     graph = build_graph(args)
-    chat_loop(graph)
+    try:
+        chat_loop(graph)
+    finally:
+        graph.retriever.close()
     return 0
 
 

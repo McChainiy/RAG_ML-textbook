@@ -1,110 +1,89 @@
 # Retrieval Evaluation
 
-This folder evaluates retrieval only. It does not call the chat LLM.
+This directory measures retrieval quality without calling the answer LLM. Query
+embeddings are cached in JSONL files and reused across experiments, so only new
+questions require an OpenAI embeddings request.
 
-The flow is intentionally split into two commands so query embeddings are paid
-for once and reused across metric runs.
+## Dataset
 
-## 1. Cache Query Embeddings
+The checked-in evaluation set contains two fixed splits:
 
-```bash
-uv run python eval/embed_queries.py
-```
+| Split | Total | Answerable | Unanswerable | Purpose |
+|---|---:|---:|---:|---|
+| Dev | 128 | 112 | 16 | Tune retrieval and RRF weights |
+| Test | 64 | 56 | 8 | Final comparison after tuning |
 
-By default this reads `eval/questions/questions_dev.jsonl` and writes
-`eval/query_embeddings/query_embeddings_dev.jsonl`.
-If an embedding already exists for the same `id`, it is reused.
+Both splits were selected from a synthetic pool and have
+`review_status: synthetic_selected`. They are useful for regression checks, but
+should not be described as a human-reviewed gold benchmark.
 
-## Synthetic Dataset
-
-To generate a larger synthetic candidate dataset from the source PDF table of
-contents:
-
-```bash
-python eval/generate_synthetic_questions.py
-```
-
-This writes `eval/questions_synthetic.jsonl`. The file is intentionally marked
-as synthetic: use it as a broad dev benchmark, then manually review a smaller
-subset before treating it as gold test data.
-
-The generator reads the PDF with `pdfplumber`. To run it through `uv run`,
-`pdfplumber` should be added to `pyproject.toml` and `uv.lock`; this repository
-does not add that dependency automatically.
-
-The generated dataset is balanced by:
-
-- `question_type`: definition, explanation, procedure, application,
-  formula_concept, comparison, multi_hop, negative;
-- `difficulty`: easy, medium, hard;
-- `scope`: single_article, neighboring_articles, section, out_of_scope;
-- `topic`: chapter title from the PDF table of contents.
-
-To cache embeddings for this dataset:
-
-```bash
-uv run python eval/embed_queries.py \
-  --questions eval/questions/questions_synthetic.jsonl \
-  --output eval/query_embeddings/query_embeddings_synthetic.jsonl
-```
-
-To select smaller balanced dev/test subsets from the synthetic pool:
+Rebuild the balanced splits from the synthetic pool with:
 
 ```bash
 uv run python eval/select_eval_splits.py
 ```
 
-This writes:
+## Cache Embeddings
 
-- `eval/questions_dev.jsonl`: 128 rows, 16 per question type;
-- `eval/questions_test.jsonl`: 64 rows, 8 per question type.
+The default command embeds the dev questions. Existing records with the same
+question ID are reused:
 
-Both files keep the same proportions by answerability, difficulty, and scope.
-Rows are marked with `review_status: synthetic_selected`, not as manually
-reviewed gold data.
+```bash
+uv run python eval/embed_queries.py
+```
 
-## 2. Run Retrieval Metrics
+Cache the test split separately:
+
+```bash
+uv run python eval/embed_queries.py \
+  --questions eval/questions/questions_test.jsonl \
+  --output eval/query_embeddings/query_embeddings_test.jsonl
+```
+
+## Run Metrics
+
+The evaluator calls the same `QdrantRetriever` used by the terminal app. It
+therefore includes dense search, exact article matching, title BM25, and
+weighted RRF:
 
 ```bash
 uv run python eval/run_retrieval_eval.py
 ```
 
-This reads cached query embeddings, searches the existing Qdrant collection, and
-prints ranking metrics:
-
-- `hit@k`: at least one relevant article appears in top-k;
-- `recall@k`: share of expected relevant articles found in top-k;
-- `precision@k`: share of top-k results that are relevant;
-- `mrr@k`: reciprocal rank of the first relevant result;
-- `map@k`: mean average precision at k;
-- `ndcg@k`: ranking quality with higher weight for earlier relevant results.
-
-Relevance is judged by `article_id`, not `chunk_id`, so the evaluation remains
-stable if the chunk boundaries change.
-
-For the synthetic dataset:
+Evaluate the fixed test split with:
 
 ```bash
 uv run python eval/run_retrieval_eval.py \
-  --embeddings eval/query_embeddings/query_embeddings_synthetic.jsonl \
-  --output eval/retrieval_reports/retrieval_report_synthetic.json
+  --embeddings eval/query_embeddings/query_embeddings_test.jsonl \
+  --output eval/retrieval_reports/retrieval_report_test.json
 ```
 
-Records with empty `relevant_article_ids` are negative/unanswerable examples.
-They are skipped by ranking metrics such as MRR and MAP, because those metrics
-require at least one expected relevant article.
+Relevance is measured by `article_id`, so chunk boundary changes do not
+invalidate the labels. Queries without `relevant_article_ids` test answerability
+but are skipped by ranking metrics because they have no relevant target.
 
-For the selected dev split, use:
+| Metric | Meaning |
+|---|---|
+| Hit@k | At least one relevant article appears in the first `k` results |
+| Recall@k | Fraction of expected articles retrieved |
+| Precision@k | Fraction of retrieved results that are relevant |
+| MRR@k | Reciprocal rank of the first relevant result |
+| MAP@k | Average precision across all relevant results |
+| nDCG@k | Ranking quality with more credit for early relevant results |
+
+Tune only against dev. Run test after choosing the final configuration, then
+record both results in
+[`retrieval_reports/reports_history.md`](retrieval_reports/reports_history.md).
+
+## Generate Synthetic Candidates
+
+`generate_synthetic_questions.py` reads the source PDF and creates a broader
+candidate pool balanced by question type, difficulty, scope, topic, and
+answerability:
 
 ```bash
-uv run python eval/embed_queries.py \
-  --questions eval/questions/questions_dev.jsonl \
-  --output eval/query_embeddings/query_embeddings_dev.jsonl
-
-uv run python eval/run_retrieval_eval.py \
-  --embeddings eval/query_embeddings/query_embeddings_dev.jsonl \
-  --output eval/retrieval_reports/retrieval_report_dev.json
+uv run python eval/generate_synthetic_questions.py
 ```
 
-Use `eval/questions_test.jsonl` the same way, but keep it fixed while tuning
-retrieval.
+This command requires `pdfplumber`, the same PDF parser used by the ingestion
+pipeline.

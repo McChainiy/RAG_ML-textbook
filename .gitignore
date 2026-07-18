@@ -1,3 +1,8 @@
+# Operating system and editors
+.DS_Store
+.idea/
+.vscode/
+
 # Python
 __pycache__/
 *.py[cod]
@@ -5,20 +10,34 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 
-# Local environments
+# Environments and local caches
+.env
+.env.*
+!.env.example
 .venv/
 venv/
-.env
+.uv-cache/
 
-# Raw source snapshots are reproducible and can be large.
-data/raw/mitre/**/*.json
-!data/raw/mitre/manifests/*.example.json
-!data/raw/mitre/manifests/*.manifest.json
-data/raw/ml-textbook/d2l-en/
+# Local agent configuration
+AGENTS.md
+.agents/
+.codex/
 
-# Vector indexes and local runtime state
-.chroma/
-qdrant_storage/
+# Source, processed, and vector data
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/ml-textbook/
+data/raw/ml-textbook/*
+!data/raw/ml-textbook/README.md
+!data/raw/ml-textbook/manifests/
+data/raw/ml-textbook/manifests/*
+!data/raw/ml-textbook/manifests/*.example.json
+
+data/processed/*
+!data/processed/.gitkeep
+data/vector/
+
+# Local database files
+*.sqlite
 *.sqlite3
-
-data/
+qdrant_storage/

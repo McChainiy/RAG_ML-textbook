@@ -20,9 +20,9 @@ MODEL = "text-embedding-3-small"
 def main() -> int:
     load_dotenv()
     args = parse_args()
-    api_key = os.getenv("API_KEY") or os.getenv("OPENAI_API_KEY")
+    api_key = os.getenv("OPENAI_API_KEY")
     if not api_key:
-        raise RuntimeError("Missing API_KEY or OPENAI_API_KEY in environment or .env")
+        raise RuntimeError("Missing OPENAI_API_KEY in environment or .env")
 
     questions = read_jsonl(args.questions)
     cached = {item["id"]: item for item in read_jsonl(args.output)}

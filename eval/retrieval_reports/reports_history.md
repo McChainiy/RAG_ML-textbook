@@ -1,34 +1,77 @@
-# Retrieval Reports History
+# Retrieval Experiment History
 
-This file tracks retrieval-only experiments for the RAG system. It is meant to
-answer a simple question: after a change in indexing, chunking, embeddings, or
-retrieval logic, did the system get better on the same dev/test datasets?
+All experiments use the same selected synthetic dev/test splits, cached
+`text-embedding-3-small` query embeddings, and `top_k=5`. Ranking relevance is
+defined at article level. Unanswerable queries are reported separately and are
+excluded from ranking metrics.
 
-## Experiment 2026-07-17 - Baseline: Dense Qdrant Retrieval
+## Results
 
-### Summary
+| Experiment | Split | Answerable | Skipped | Hit@5 | Recall@5 | Precision@5 | MRR@5 | MAP@5 | nDCG@5 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Dense baseline | Dev | 112 | 16 | 0.777 | 0.677 | 0.180 | 0.583 | 0.510 | 0.573 |
+| Dense baseline | Test | 56 | 8 | 0.679 | 0.583 | 0.168 | 0.444 | 0.390 | 0.455 |
+| Hybrid RRF | Dev | 112 | 16 | **0.982** | **0.949** | **0.263** | **0.868** | **0.830** | **0.872** |
+| Hybrid RRF | Test | 56 | 8 | **0.768** | **0.732** | **0.221** | **0.680** | **0.638** | **0.672** |
 
-Current baseline is usable, but not strong yet. The system finds at least one
-expected article in `top-5` for most answerable queries, but the correct article
-is often not ranked first. The main improvement target is ranking quality:
-`MRR`, `MAP`, and `nDCG`.
+## 2026-07-17: Dense Baseline
 
-| Split | Answerable queries | Skipped unanswerable | Hit@5 | Recall@5 | Precision@5 | MRR@5 | MAP@5 | nDCG@5 |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Dev | 112 | 16 | 0.777 | 0.677 | 0.180 | 0.583 | 0.510 | 0.573 |
-| Test | 56 | 8 | 0.679 | 0.583 | 0.168 | 0.444 | 0.390 | 0.455 |
+**Configuration**
 
+- OpenAI `text-embedding-3-small` query and chunk embeddings
+- cosine similarity in Qdrant
+- minimum dense score `0.2`
+- no lexical or metadata retrieval
 
-## Experiment 2026-07-18 - Article Numbers + Title BM25
+**Conclusion**
 
-### Change
+Dense retrieval usually found a relevant article, but ranking quality was weak.
+The test MRR@5 of `0.444` shows that the first relevant article was often below
+rank one.
 
-- What changed: Now we parse article numbers from text (i.e. "12.5.1") and return it as first chunk in list. Also now the title in db is indexed, so in case of typing "What is Computer Vision" user will get a strong match with the artilces that have "Computer vision" in title.
-- Why: It makes our search much better and reliable.
+## 2026-07-18: Hybrid RRF
 
-### Metrics
+**Change**
 
-| Split | Answerable queries | Skipped unanswerable | Hit@5 | Recall@5 | Precision@5 | MRR@5 | MAP@5 | nDCG@5 |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Dev | 112 | 16 | 0.982 | 0.949 | 0.263 | 0.868 | 0.830 | 0.872 |
-| Test | 56 | 8 | 0.768 | 0.732 | 0.221 | 0.680 | 0.638 | 0.672 |
+- Added flexible article ID matching for forms such as `12.5.1`, `12-5-1`, and
+  `12 5 1`.
+- Added FastEmbed BM25 sparse vectors for title, section path, and chunk text.
+- Added title BM25 retrieval grouped by article.
+- Combined exact article, title BM25, and dense rankings with weighted RRF.
+- RRF weights: article ID `3.0`, title `2.0`, dense `1.0`; `RRF_K=60`.
+
+**Conclusion**
+
+Hybrid retrieval improved every tracked metric. On test, MRR@5 increased from
+`0.444` to `0.680`, while Recall@5 increased from `0.583` to `0.732`. The smaller
+test gain relative to dev indicates that future changes should focus on
+generalization and hard-query analysis rather than further tuning against dev.
+
+## Experiment Template
+
+Copy this section for the next retrieval change:
+
+```markdown
+## YYYY-MM-DD: Experiment Name
+
+**Hypothesis**
+
+One falsifiable sentence describing the expected improvement.
+
+**Change**
+
+- Index/chunking/retrieval/model changes
+- Exact parameter values
+- Dataset and commit reference
+
+**Metrics**
+
+| Split | Hit@5 | Recall@5 | Precision@5 | MRR@5 | MAP@5 | nDCG@5 |
+|---|---:|---:|---:|---:|---:|---:|
+| Dev | | | | | | |
+| Test | | | | | | |
+
+**Conclusion**
+
+What improved, what regressed, and what to try next.
+```

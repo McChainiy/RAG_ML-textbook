@@ -163,16 +163,18 @@ class QdrantRetriever:
         )
 
     def search(self, question: str) -> list[Chunk]:
-        chunks_emb = self.search_embeddings(question)
-        chunks_an = self.search_article_num(question)
-        chunks_kw = self.search_keywords(question)
+        dense_chunks = self.search_embeddings(question)
+        article_chunks = self.search_article_num(question)
+        title_chunks = self.search_keywords(question)
 
-        rrf_res = self._rrf(
-            (chunks_an, ARTICLE_ID_WEIGHT, article_key),
-            (chunks_kw, TITLE_WEIGHT, article_key),
-            (chunks_emb, DENSE_WEIGHT, chunk_key),
+        return self._rrf(
+            (article_chunks, ARTICLE_ID_WEIGHT, article_key),
+            (title_chunks, TITLE_WEIGHT, article_key),
+            (dense_chunks, DENSE_WEIGHT, chunk_key),
         )
-        return rrf_res
+
+    def close(self) -> None:
+        self.client.close()
 
     def _rrf(
         self,

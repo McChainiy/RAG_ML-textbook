@@ -52,7 +52,7 @@ def main() -> int:
             row = score_query(expected, ranked_article_ids, args.top_k)
             rows.append({"id": query["id"], "question": query["question"], **row})
     finally:
-        retriever.client.close()
+        retriever.close()
 
     if not rows:
         raise RuntimeError("No answerable eval queries found")

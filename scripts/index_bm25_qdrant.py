@@ -33,38 +33,39 @@ def parse_args() -> argparse.Namespace:
 def main() -> int:
     args = parse_args()
     qdrant = QdrantClient(path=str(args.qdrant_path))
+    try:
+        if not qdrant.collection_exists(args.collection):
+            raise RuntimeError(f"Collection {args.collection!r} does not exist")
 
-    if not qdrant.collection_exists(args.collection):
-        raise RuntimeError(f"Collection {args.collection!r} does not exist")
+        ensure_sparse_fields(qdrant, args.collection)
+        model = SparseTextEmbedding(model_name=MODEL_NAME)
+        indexed = 0
+        offset = None
 
-    ensure_sparse_fields(qdrant, args.collection)
-    model = SparseTextEmbedding(model_name=MODEL_NAME)
-    indexed = 0
-    offset = None
+        while True:
+            points, offset = qdrant.scroll(
+                collection_name=args.collection,
+                limit=args.batch_size,
+                offset=offset,
+                with_payload=list(SPARSE_FIELDS.values()),
+                with_vectors=False,
+            )
+            if not points:
+                break
 
-    while True:
-        points, offset = qdrant.scroll(
-            collection_name=args.collection,
-            limit=args.batch_size,
-            offset=offset,
-            with_payload=list(SPARSE_FIELDS.values()),
-            with_vectors=False,
-        )
-        if not points:
-            break
+            qdrant.update_vectors(
+                collection_name=args.collection,
+                points=build_updates(points, model, args.batch_size),
+                wait=True,
+            )
+            indexed += len(points)
+            print(f"Indexed BM25 vectors for {indexed} points")
 
-        qdrant.update_vectors(
-            collection_name=args.collection,
-            points=build_updates(points, model, args.batch_size),
-            wait=True,
-        )
-        indexed += len(points)
-        print(f"Indexed BM25 vectors for {indexed} points")
+            if offset is None:
+                break
+    finally:
+        qdrant.close()
 
-        if offset is None:
-            break
-
-    qdrant.close()
     print(f"Done: {indexed} points, fields: {', '.join(SPARSE_FIELDS)}")
     return 0
 

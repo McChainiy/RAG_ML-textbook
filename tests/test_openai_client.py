@@ -22,6 +22,13 @@ class OpenAIClientTests(unittest.TestCase):
         self.assertEqual(answer.text, "Dropout is regularization.")
         self.assertEqual(answer.citations, ["chunk-1"])
 
+    def test_parse_invalid_json_returns_no_answer(self) -> None:
+        answer = parse_llm_answer("Dropout is regularization.", allowed_ids=set())
+
+        self.assertFalse(answer.has_answer)
+        self.assertEqual(answer.text, "")
+        self.assertEqual(answer.citations, [])
+
 
 if __name__ == "__main__":
     unittest.main()

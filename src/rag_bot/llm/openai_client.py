@@ -69,11 +69,7 @@ def parse_llm_answer(content: str, *, allowed_ids: set[str]) -> LlmAnswer:
     try:
         data = json.loads(content)
     except json.JSONDecodeError:
-        return LlmAnswer(
-            text=content.strip(),
-            has_answer=bool(content.strip()),
-            citations=[],
-        )
+        return LlmAnswer(text="", has_answer=False, citations=[])
 
     citations = data.get("citations") or []
     if not isinstance(citations, list):
